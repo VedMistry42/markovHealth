@@ -21,18 +21,26 @@ The web application acts as a central hub, orchestrating the following pipelines
 ## 🚀 Deployment & Local Setup
 
 ### Environment Variables
-Required keys in `.env`:
+From the repository root, copy the template:
+
 ```bash
-NEXTAUTH_SECRET=...
-DATABASE_URL=...
-GOOGLE_AI_API_KEY=...
-NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN=...
-NEXT_PUBLIC_FASTAPI_URL=...
+cp web/.env.example web/.env
 ```
 
+Replace the placeholders in `web/.env` with your own values. Git ignores this file; do not commit credentials.
+
+- `GEMINI_API_KEY`: API key from Google AI Studio.
+- `NEXTAUTH_SECRET`: Generate a random value with `openssl rand -base64 32`.
+- `NEXT_PUBLIC_MAPBOX_TOKEN`: A public access token from your Mapbox account.
+- `DATABASE_URL`: Connection string for your own development PostgreSQL database (for example, in Supabase) if you use Prisma.
+- `NEXTAUTH_URL` and `NEXT_PUBLIC_FASTAPI_URL`: Keep the local defaults unless your services run at different addresses.
+- `FASTAPI_WEBHOOK_URL` and `FASTAPI_WEBHOOK_SECRET`: Leave both blank for local development. If you use a separate webhook receiver, set its URL and configure the same generated signing secret on both the web app and the receiver. The current `axiom-backend` does not expose `/webhook`.
+
 ### Commands
+Run these from `web/`:
+
 - `npm run dev`: Start the dev server.
-- `npx prisma db push`: Sync schema to Supabase.
+- `npx prisma db push`: If you use Prisma, sync the schema to your development database only.
 - `npx prisma generate`: Update the local client.
 
 ## 🔒 Security Posture

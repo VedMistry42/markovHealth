@@ -51,10 +51,9 @@ We don't just find patients; we find the most empathetic way to deliver care—w
 
 ### Local Development
 1. Clone the repository.
-2. Install dependencies: `npm install`
-3. Set up your `.env` with Supabase and Google AI credentials.
-4. Run the database sync: `npx prisma db push`
-5. Start the engine: `npm run dev`
+2. From the repository root, run `cp web/.env.example web/.env` and fill in your own values as described in the [web setup guide](web/README.md#environment-variables).
+3. In `web/`, run `npm install` and `npm run dev`.
+4. To use routing locally, install the Python dependencies with `pip install -r requirements.txt` and run `uvicorn main:app --port 8000` from `axiom-backend/`.
 
 ---
 
